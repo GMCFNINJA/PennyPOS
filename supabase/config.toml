@@ -1,0 +1,9 @@
+project_id = "azzgcvfbrmvuyegviyit"
+
+# O JWT é validado dentro da função (auth.getUser), compatível com as novas chaves publicáveis.
+[functions.staff]
+verify_jwt = false
+
+# Registo sem confirmação por email (decisão do utilizador, 21/12/2026).
+[auth.email]
+enable_confirmations = false

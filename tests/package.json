@@ -1,0 +1,14 @@
+{
+  "name": "pennypos-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:sql": "node --test sql-security.test.mjs sql-catalog.test.mjs sql-orders.test.mjs sql-reports.test.mjs",
+    "dev": "node server.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "playwright-core": "^1.66.1"
+  }
+}

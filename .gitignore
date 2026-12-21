@@ -1,0 +1,8 @@
+node_modules/
+tests/shots/
+bridge/bridge-config.json
+supabase/.temp/
+supabase/.branches/
+.env*
+.claude/
+supakeys_PennyPOS.md
