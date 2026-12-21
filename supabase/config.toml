@@ -4,6 +4,11 @@ project_id = "azzgcvfbrmvuyegviyit"
 [functions.staff]
 verify_jwt = false
 
+# Endereço publicado no GitHub Pages.
+[auth]
+site_url = "https://gmcfninja.github.io/PennyPOS/"
+additional_redirect_urls = ["https://gmcfninja.github.io/PennyPOS/"]
+
 # Registo sem confirmação por email (decisão do utilizador, 21/12/2026).
 [auth.email]
 enable_confirmations = false
