@@ -11,8 +11,8 @@ const KIND = { kitchen: 'Talão de cozinha', cancellation: 'Talão de cancelamen
 export function renderDocument(d) {
   const r = d.restaurant; const row = (a, b, cls = '') => h('div', { class: `r ${cls}` }, h('span', null, a), h('span', { class: 'num' }, b));
   return h('article', { class: 'receipt' },
-    r.logo_url && h('img', { class: 'r-logo', src: r.logo_url, alt: '', onerror: (e) => e.target.remove() }), h('h3', null, r.name), h('p', { class: 'c' }, 'Gerido por PennyPOS'), [r.phone, r.email, r.address].filter(Boolean).map((x) => h('p', { class: 'c' }, x)),
-    h('p', { class: 'doc-title' }, d.title), row(d.place, `Conta n.º ${d.number}`), row(d.date, d.time), h('hr'),
+    r.logo_url && h('img', { class: 'r-logo', src: r.logo_url, alt: '', onerror: (e) => e.target.remove() }), h('h3', null, r.name), h('p', { class: 'c' }, 'Gerido por PennyPOS'), [r.nif && `NIF: ${r.nif}`, r.phone, r.email, r.address].filter(Boolean).map((x) => h('p', { class: 'c' }, x)),
+    h('p', { class: 'doc-title' }, d.title), row(d.place, `Conta n.º ${d.number}`), row(d.date, d.time), d.customer_nif && row('NIF do cliente', d.customer_nif), h('hr'),
     d.items.map((i) => h('div', { class: 'r-item' }, h('strong', null, i.name), i.notes && h('p', { class: 'note' }, i.notes), i.options.map((o) => h('p', { class: 'opt' }, o)), row(`${i.qty} × ${eur(i.unit_cents)}`, eur(i.subtotal_cents)))), h('hr'),
     d.discount_cents > 0 && [row('Subtotal', eur(d.gross_cents)), row('Desconto', eur(-d.discount_cents))], row('Total', eur(d.total_cents), 'big'),
     d.payment && [h('hr'), row(`${d.payment.kind === 'refund' ? 'Devolução' : 'Este pagamento'} (${METHOD[d.payment.method]})`, eur(d.payment.amount_cents), 'b'), h('p', null, d.payment.time), (d.payment.items ?? []).map((i) => row(`${i.qty} × ${i.name}`, eur(i.amount_cents)))],

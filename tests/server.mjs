@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { createDb } from './db.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 
 export async function startServer(port = 0) {

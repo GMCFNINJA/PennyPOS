@@ -6,7 +6,7 @@ A aplicação é um site estático. Não há compilação. É preciso preparar o
 
 ## 1. Base de dados
 
-Escolha uma das opções. Ambas instalam os seis ficheiros de `supabase/migrations`, por ordem de nome.
+Escolha uma das opções. Ambas instalam os ficheiros de `supabase/migrations`, por ordem de nome.
 
 **Pelo terminal** (recomendado, porque também publica a função do passo 2). Na pasta do projeto:
 
@@ -60,6 +60,13 @@ O ficheiro `.gitignore` já exclui a associação da ponte de impressão e as de
 2. Em **Dashboard › Funcionários**, crie a equipa.
 3. Em **Dashboard › Configurações › Dispositivos**, crie um código e use-o em cada telemóvel ou computador, com **Associar com código**.
 4. Configure as impressoras: ver [impressao.md](impressao.md).
+
+## Instalar no telemóvel
+
+- **Android (Chrome)**: abra o site e escolha **Instalar no telemóvel ou computador** no ecrã de entrada, ou *Instalar aplicação* no menu do browser.
+- **iPhone (Safari)**: Partilhar › *Adicionar ao ecrã principal*. Depois abra pelo ícone e use **Associar com código**, porque a aplicação instalada não partilha a associação do Safari.
+
+Precisa de Internet para trabalhar. Sem rede, abre e mostra `OFFLINE`.
 
 ## Cópias de segurança
 

@@ -5,6 +5,7 @@ import { state, can, loadSession } from './session.js';
 import { eur, localDay, uuid, fmtDay, fmtTime } from './util.js';
 import { topbar } from './floor.js';
 import { timezones } from './setup.js';
+import { themePicker } from './theme.js';
 import { productsPage, categoriesPage } from './catalog.js';
 import { roomsPage } from './rooms.js';
 import { historyPage } from './history.js';
@@ -103,15 +104,16 @@ async function logoBitmap(url) {
 
 async function settingsPage(el) {
   const devices = await rpc('list_devices'); const r = state.restaurant;
-  const f = { name: input({ value: r.name, required: true, maxLength: 80 }), logo: input({ type: 'url', value: r.logo_url ?? '', placeholder: 'https://…' }), phone: input({ type: 'tel', value: r.phone ?? '' }), mail: input({ type: 'email', value: r.contact_email ?? '' }), addr: input({ value: r.address ?? '' }), tz: select(timezones(), r.timezone), idle: input({ type: 'number', min: 1, max: 240, value: r.idle_minutes, required: true }) };
+  const f = { name: input({ value: r.name, required: true, maxLength: 80 }), logo: input({ type: 'url', value: r.logo_url ?? '', placeholder: 'https://…' }), nif: input({ value: r.nif ?? '', inputMode: 'numeric', maxLength: 15 }), phone: input({ type: 'tel', value: r.phone ?? '' }), mail: input({ type: 'email', value: r.contact_email ?? '' }), addr: input({ value: r.address ?? '' }), tz: select(timezones(), r.timezone), idle: input({ type: 'number', min: 1, max: 240, value: r.idle_minutes, required: true }) };
   const prev = h('img', { class: 'logo-prev', alt: 'Pré-visualização do logótipo', hidden: true, onload: () => { prev.hidden = false; }, onerror: () => { prev.hidden = true; } }); const see = () => { prev.hidden = true; if (f.logo.value) prev.src = f.logo.value; }; f.logo.addEventListener('change', see); see();
   const ok = h('button', { type: 'submit', class: 'btn primary' }, 'Guardar');
   const save = async () => {
     let bmp = null; if (f.logo.value) { try { bmp = await logoBitmap(f.logo.value); } catch { toast('O logótipo não pôde ser preparado para a impressora térmica (o site da imagem não o permite). Aparecerá só no ecrã.', 'warn'); } }
-    await rpc('save_restaurant', { p: { name: f.name.value, logo_url: f.logo.value, logo_bitmap: bmp, phone: f.phone.value, contact_email: f.mail.value, address: f.addr.value, timezone: f.tz.value, idle_minutes: Number(f.idle.value) } });
+    await rpc('save_restaurant', { p: { name: f.name.value, logo_url: f.logo.value, logo_bitmap: bmp, nif: f.nif.value, phone: f.phone.value, contact_email: f.mail.value, address: f.addr.value, timezone: f.tz.value, idle_minutes: Number(f.idle.value) } });
     await loadSession(state.login); toast('Configurações guardadas.', 'ok');
   };
   const dev = h('ul', { class: 'list' }, devices.map((d) => { const li = h('li', null, h('div', null, h('strong', null, d.name), h('span', null, `${d.kind === 'bridge' ? 'Ponte de impressão' : 'Atendimento'} — última utilização: ${fmtDay(d.last_seen_at, r.timezone)}, ${fmtTime(d.last_seen_at, r.timezone)}`)), action('Desassociar', async () => { if (await confirmBox('Desassociar dispositivo', `«${d.name}» deixa de ter acesso ao ecrã de entrada.`, 'Desassociar')) { await rpc('revoke_device', { p_id: d.id }); li.remove(); } }, 'link danger')); return li; }));
-  fill(el, h('form', { class: 'form card', onsubmit: async (e) => { e.preventDefault(); ok.disabled = true; try { await save(); } catch (x) { showError(x); } ok.disabled = false; } }, field('Nome do restaurante', f.name), field('URL do logótipo', f.logo, 'Usado nos documentos de conta, nunca nos talões de cozinha.'), prev, h('div', { class: 'row' }, field('Telefone', f.phone), field('Email de contacto', f.mail)), field('Morada', f.addr), h('div', { class: 'row' }, field('Fuso horário', f.tz), field('Bloquear após inatividade (minutos)', f.idle)), h('div', { class: 'form-actions' }, ok)),
+  fill(el, h('form', { class: 'form card', onsubmit: async (e) => { e.preventDefault(); ok.disabled = true; try { await save(); } catch (x) { showError(x); } ok.disabled = false; } }, field('Nome do restaurante', f.name), field('NIF', f.nif, 'NIF do restaurante, impresso nos documentos de conta.'), field('URL do logótipo', f.logo, 'Usado nos documentos de conta, nunca nos talões de cozinha.'), prev, h('div', { class: 'row' }, field('Telefone', f.phone), field('Email de contacto', f.mail)), field('Morada', f.addr), h('div', { class: 'row' }, field('Fuso horário', f.tz), field('Bloquear após inatividade (minutos)', f.idle)), h('div', { class: 'form-actions' }, ok)),
+    h('h2', null, 'Aparência'), h('div', { class: 'card' }, field('Tema', themePicker(), 'Aplica-se só a este dispositivo.')),
     h('h2', null, 'Dispositivos'), h('div', { class: 'bar' }, action('Associar telemóvel ou computador', async () => { const c = await rpc('create_pairing_code', { p_kind: 'pos' }); modal('Associar dispositivo', h('div', { class: 'stack' }, h('p', null, 'No novo dispositivo abra a PennyPOS, escolha «Associar com código» e escreva:'), h('p', { class: 'pair-code' }, c.code), h('p', null, 'Válido durante 10 minutos.'))); })), dev);
 }

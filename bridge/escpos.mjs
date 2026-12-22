@@ -57,10 +57,11 @@ export function render(payload, { columns = 42, reprint = false, logo = null } =
     }
     text(r.name, { align: 1, bold: true, size: 2 });
     text('Gerido por PennyPOS', { align: 1 });
-    for (const x of [r.phone, r.email, r.address]) if (x) text(x, { align: 1 });
+    for (const x of [r.nif && `NIF: ${r.nif}`, r.phone, r.email, r.address]) if (x) text(x, { align: 1 });
     rule();
     text(p.title, { align: 1, bold: true });
     row(p.place, `Conta n.º ${p.number}`); text(`${p.date}  ${p.time}`);
+    if (p.customer_nif) row('NIF do cliente', p.customer_nif);
     if (reprint) text('REIMPRESSÃO', { align: 1, bold: true });
     rule();
     for (const i of p.items) {

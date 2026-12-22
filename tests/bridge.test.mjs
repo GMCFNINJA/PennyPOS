@@ -57,7 +57,7 @@ test('ponte completa: associar, imprimir uma vez, falhar, tentar de novo, reimpr
   prn.mode = 'nopaper'; const o2 = await A.order(A.waiter, A.table['Mesa 1'], [[bife]]); const j2 = await wait(async () => { const j = await state(o2.print_job_id); return j.status === 'failed' && j; }); assert.match(j2.last_error, /sem papel/); assert.equal(prn.jobs.length, 1);
   prn.mode = 'ok'; await A.waiter.rpc('retry_print', { p_job: j2.id }); await wait(async () => (await state(j2.id)).status === 'confirmed'); assert.equal((await state(j2.id)).attempts, 2);
   await A.boss.rpc('retry_print', { p_job: id }); await wait(async () => (await state(id)).attempts === 2 && (await state(id)).status === 'confirmed'); await wait(() => prn.jobs.length === 3); assert.ok(prn.jobs[2].includes(encode('REIMPRESSÃO')));
-  srv.drop('bridge_report', 'before'); const d = await A.boss.rpc('print_document', { p_id: uuid(), p_account: o.account_id }); await wait(async () => (await state(d.id)).status === 'confirmed'); await wait(() => prn.jobs.length === 4); assert.ok(prn.jobs[3].includes(encode('NÃO COMPROVA'))); assert.ok(prn.jobs[3].includes(encode('20,00 €')));
+  srv.drop('bridge_report', 'before'); await A.boss.rpc('set_customer_nif', { p_account: o.account_id, p_nif: '123456789', p_session: uuid() }); const d = await A.boss.rpc('print_document', { p_id: uuid(), p_account: o.account_id }); await wait(async () => (await state(d.id)).status === 'confirmed'); await wait(() => prn.jobs.length === 4); assert.ok(prn.jobs[3].includes(encode('NÃO COMPROVA'))); assert.ok(prn.jobs[3].includes(encode('123456789'))); assert.ok(prn.jobs[3].includes(encode('20,00 €')));
   assert.equal((await A.boss.rpc('get_account', { p_account: o.account_id })).items.length, 2);
 });
 

@@ -24,6 +24,8 @@ Os testes usam os ficheiros SQL verdadeiros num Postgres em memória (PGlite) e 
 | `e2e-service` | Atendimento no browser, dois dispositivos, telemóvel, pagamentos |
 | `e2e-network` | Respostas perdidas, OFFLINE, rascunhos, bloqueio por inatividade |
 | `e2e-dashboard` | Criação do restaurante e todas as páginas do Dashboard |
+| `sql-nif` | Validação do NIF, permissões, isolamento, junção de contas |
+| `e2e-pwa-nif` | Contraste dos quatro temas, instalação (PWA), abertura sem rede, NIF no documento |
 
 ## Validação no Supabase real (21/12/2026)
 
@@ -42,7 +44,7 @@ Feita uma vez, com dois restaurantes de teste e a aplicação servida localmente
 - Impressão em papel, por rede ou USB.
 - Ponte de impressão ligada ao projeto real.
 - A aplicação publicada no GitHub Pages.
-- Telemóveis e tablets físicos (só foi simulado o tamanho do ecrã).
+- Telemóveis e tablets físicos (só foi simulado o tamanho do ecrã), incluindo a instalação da aplicação em Android e iPhone.
 - Confirmação por email (está desligada).
 - Cópia de segurança e recuperação.
 
@@ -55,7 +57,7 @@ O histórico é imutável: as vendas de teste ficam no restaurante de teste. Use
 
 ## Limitações
 
-- **Não é software de faturação certificado.** Os documentos não são faturas e indicam-no. Não são recolhidos NIF.
+- **Não é software de faturação certificado.** Os documentos não são faturas e indicam-no, mesmo com NIF. O NIF do cliente é um dado pessoal: fica guardado na conta, não pode ser alterado depois de finalizada e só é visível para a equipa do restaurante. Só são aceites NIF portugueses.
 - Precisa de Internet. Sem ligação mostra `OFFLINE` e só preserva os rascunhos do dispositivo.
 - O terminal de cartões é externo: o funcionário regista o resultado.
 - Impressoras USB nunca passam de «Enviado».

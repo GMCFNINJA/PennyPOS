@@ -6,6 +6,8 @@ import { setupScreen, finishSetup, hasPendingSetup } from './setup.js';
 import { checkPendingPayment } from './account.js';
 import { floorScreen } from './floor.js';
 import { dashboardScreen } from './dashboard.js';
+import { applyTheme, themeModal } from './theme.js';
+import { installButton } from './pwa.js';
 
 const brand = (...kids) => h('main', { class: 'brand' }, appLogo('big'), kids);
 
@@ -25,7 +27,7 @@ function welcome() {
       hasPendingSetup() && btn('Concluir a criação do restaurante', () => adminLogin(), 'primary'),
       btn('Criar restaurante', () => setupScreen({ done: enter, back: welcome, login: adminLogin }), hasPendingSetup() ? '' : 'primary'),
       btn('Associar com código', pairWithCode),
-      btn('Entrar como administrador', () => adminLogin()))));
+      btn('Entrar como administrador', () => adminLogin()), btn('Tema', themeModal, 'link'), installButton())));
 }
 
 function pairWithCode() {
@@ -64,6 +66,7 @@ async function staffScreen() {
     h('h1', { class: 'wordmark small' }, d.restaurant.name),
     h('p', { class: 'muted' }, 'Quem está a entrar?'),
     h('div', { class: 'staff-grid' }, d.staff.map((s) => h('button', { type: 'button', class: 'staff', onclick: () => passwordModal(s) }, h('strong', null, s.name), h('span', null, s.role === 'ADM3' ? 'Atendimento e gestão' : 'Atendimento')))),
+    h('div', { class: 'staff-grid' }, btn('Tema', themeModal, 'link'), installButton()),
     btn('Desassociar este dispositivo', async () => { if (await confirmBox('Desassociar dispositivo', 'Terá de o associar novamente para voltar a usar a PennyPOS aqui.', 'Desassociar')) { device.token = null; welcome(); } }, 'link')));
   return undefined;
 }
@@ -125,5 +128,6 @@ on('online', () => {
 });
 
 addEventListener('unhandledrejection', (e) => showError(e.reason));
+applyTheme();
 checkConnection();
 start();

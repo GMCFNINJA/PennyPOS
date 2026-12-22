@@ -36,10 +36,13 @@ export function openAccount(id, { onchange = () => {}, ongone = () => {}, readon
             if (!(await confirmBox('Finalizar conta', `A conta está paga (${eur(a.total_cents)}). Ao finalizar, a mesa fica livre.`, 'Finalizar', 'primary'))) return;
             await rpc('finalize_account', { p_account: a.id, ...S }); toast('Conta finalizada. A mesa está livre.', 'ok'); gone();
           }, 'primary big'),
+          live ? btn(a.customer_nif ? `NIF do cliente: ${a.customer_nif}` : 'NIF do cliente', nifModal) : a.customer_nif && h('p', null, `NIF do cliente: ${a.customer_nif}`),
           btn('Mostrar ao cliente', () => showDocument(a.id)),
           live && can('discounts.apply') && btn('Desconto', discountModal), live && can('accounts.move') && btn('Transferir ou juntar', moveModal))));
   };
 
+  const nifModal = () => { const v = input({ value: a.customer_nif ?? '', inputMode: 'numeric', maxLength: 15, autofocus: true });
+    formModal('NIF do cliente', field('NIF do cliente', v, 'Aparece nos documentos desta conta. Deixe vazio para remover. Depois de finalizar a conta já não pode ser alterado.'), 'Guardar NIF', async (x) => { apply(await rpc('set_customer_nif', { p_account: a.id, p_nif: v.value, ...S })); x.close(true); toast('NIF atualizado.', 'ok'); }); };
   const cancelModal = (i) => { const op = uuid(); const left = i.qty - i.cancelled_qty; let q = left; const why = input({ maxLength: 200 });
     formModal('Cancelar item', [h('p', null, `${i.name}${i.print_job_id ? ' — já foi enviado para a cozinha: será criado um talão de cancelamento.' : ''}`), left > 1 && field('Quantidade a cancelar', stepper(left, (v) => { q = v; }, { max: left })), field('Motivo (opcional)', why)], 'Cancelar item', async (x) => { apply(await rpc('cancel_item', { p_id: op, p_item: i.id, p_qty: q, p_reason: why.value, ...S })); x.close(true); toast('Item cancelado.', 'ok'); }, { cls: 'danger' }); };
   const priceModal = (i) => { const op = uuid(); const v = money({ value: toInput(i.unit_cents), autofocus: true }); const why = input({ maxLength: 200 });
