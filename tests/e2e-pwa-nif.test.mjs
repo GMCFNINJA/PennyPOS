@@ -50,4 +50,15 @@ test('PWA: manifesto, ícones, lista de ficheiros completa e abertura sem rede',
   await p.context().setOffline(false); await p.getByText('Quem está a entrar?').waitFor({ timeout: 20000 }); await p.locator('#offline').waitFor({ state: 'hidden' }); await p.context().close();
 });
 
+test('iPhone: a zona das horas e da bateria tem a cor da barra', async () => {
+  const p = await t.page({ mobile: true }); await p.setViewportSize({ width: 393, height: 852 }); const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } });
+  assert.equal(await p.locator('meta[name=apple-mobile-web-app-status-bar-style]').getAttribute('content'), 'black-translucent');
+  const strip = () => p.evaluate(() => { const s = getComputedStyle(document.body, '::before'); return `${s.height} ${s.backgroundColor}`; });
+  assert.equal(await strip(), '59px rgb(0, 0, 0)'); await login(p, 'Rita', 'Modo Dashboard'); await p.getByText('Vendido hoje').waitFor(); await b(p, 'Produtos').click(); await p.locator('.products-list li').first().waitFor();
+  assert.ok((await b(p, 'Modo Loja').boundingBox()).y >= 59, 'botões abaixo das horas'); await p.screenshot({ path: `${shots}/iphone-topo.png` });
+  await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/iphone-deslizar.png` });
+  await b(p, 'Editar').nth(8).click(); assert.ok((await p.locator('.modal').boundingBox()).y >= 59, 'diálogo abaixo das horas'); await p.screenshot({ path: `${shots}/iphone-dialogo.png` });
+  await p.evaluate(() => { document.documentElement.dataset.theme = 'oceano'; }); assert.equal(await strip(), '59px rgb(6, 41, 74)'); await p.context().close();
+});
+
 test('sem erros de JavaScript', () => assert.deepEqual(t.errors, []));

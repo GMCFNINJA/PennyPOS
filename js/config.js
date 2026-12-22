@@ -3,6 +3,6 @@
 export const SUPABASE_URL = 'https://azzgcvfbrmvuyegviyit.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_CtCTCTuXjgrKAmXBshO4Mw_EJM2EP3l';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 export const APP_LOGO = 'icons/logo.png';
 export const OLA_CATALOG_URL = 'https://raw.githubusercontent.com/GMCFNINJA/PennyPOS/refs/heads/main/catalogo_ola.json';
