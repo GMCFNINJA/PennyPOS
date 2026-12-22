@@ -1,0 +1,33 @@
+# O plano gratuito do Supabase pausa projetos com pouca atividade durante 7 dias.
+# Esta tarefa consulta a base de dados todos os dias. Não cria nem altera dados:
+# pergunta por um dispositivo que não existe e espera a resposta DEVICE_REVOKED.
+name: Manter o Supabase ativo
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/manter-supabase-ativo.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consultar a base de dados
+        run: |
+          url=$(grep -oE "https://[a-z0-9]+\.supabase\.co" js/config.js | head -n 1)
+          key=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" js/config.js | head -n 1)
+          for i in 1 2 3 4 5; do
+            r=$(curl -sS --max-time 20 --retry 3 --retry-all-errors -X POST "$url/rest/v1/rpc/device_staff" \
+              -H "apikey: $key" -H "Content-Type: application/json" -d '{"p_token":"manter-ativo"}')
+            echo "$r" | grep -q DEVICE_REVOKED || { echo "Resposta inesperada: $r"; exit 1; }
+            sleep 2
+          done
+          echo "A base de dados respondeu às 5 consultas."
