@@ -13,7 +13,7 @@ export async function roomsPage(el) {
   const place = (n, t) => { n.style.cssText = `--x:${t.x}%;--y:${t.y}%`; };
   for (const t of f.tables.filter((x) => x.room_id === room)) {
     let drag = null;
-    const node = h('button', { type: 'button', class: `table neutral ${t.kind}`, 'aria-label': `${t.name}. Arraste ou use as setas para mover, Enter para editar.`,
+    const node = h('button', { type: 'button', class: 'table neutral', 'aria-label': `${t.name}. Arraste ou use as setas para mover, Enter para editar.`,
       onpointerdown: (e) => { drag = { x: e.clientX, y: e.clientY, tx: Number(t.x), ty: Number(t.y), moved: false }; node.setPointerCapture(e.pointerId); },
       onpointermove: (e) => { if (!drag) return; const r = map.getBoundingClientRect(); const dx = e.clientX - drag.x; const dy = e.clientY - drag.y; if (!drag.moved && Math.hypot(dx, dy) < 5) return; drag.moved = true; const snap = (v, max) => Math.round(Math.min(Math.max(v, 0), max)); t.x = snap(drag.tx + (dx / r.width) * 100, 100 - (node.offsetWidth / r.width) * 100); t.y = snap(drag.ty + (dy / r.height) * 100, 100 - (node.offsetHeight / r.height) * 100); place(node, t); },
       onpointerup: () => { const d = drag; drag = null; if (d?.moved) { node.dataset.skip = '1'; save(t); setTimeout(() => { delete node.dataset.skip; }); } }, onpointercancel: () => { drag = null; },

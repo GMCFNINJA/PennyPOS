@@ -28,4 +28,4 @@ export async function setup({ restaurant = true } = {}) {
 export const b = (p, name, exact = true) => p.getByRole('button', { name, exact });
 export async function login(p, who, mode) { await b(p, new RegExp(`^${who}`)).click(); await p.getByLabel('Palavra-passe').fill('segredo'); await b(p, 'Entrar').click(); if (mode) await b(p, new RegExp(`^${mode}`)).click(); }
 export const table = (p, n) => p.locator(`[data-table="${n}"]`);
-export async function add(p, name, notes) { await p.locator('.product', { hasText: name }).first().click(); if (notes) await p.getByLabel('Notas (opcional)').fill(notes); await b(p, /^Adicionar por/).click(); }
+export async function add(p, name, notes) { await p.locator('.product', { hasText: name }).first().click(); if (notes) await p.getByLabel('Notas (opcional)').fill(notes); await b(p, /^Adicionar —/).click(); }

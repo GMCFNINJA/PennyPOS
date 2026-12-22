@@ -21,7 +21,6 @@ Funciona em computador, tablet e telemóvel com HTML, CSS e JavaScript, sobre Su
 | Pasta | Conteúdo |
 |---|---|
 | `index.html`, `css/`, `js/` | Aplicação. A configuração do Supabase está só em `js/config.js` |
-| `fonts/` | Letra Archivo, com a licença livre (OFL) |
 | `supabase/migrations/` | Tabelas, segurança e regras de negócio, por ordem de execução |
 | `supabase/functions/staff/` | Criação de funcionários e palavras-passe |
 | `bridge/` | Ponte de impressão para o computador do restaurante |

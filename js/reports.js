@@ -23,7 +23,7 @@ function seriesChart(s, hourly) {
   return h('figure', { class: 'chart' }, h('figcaption', null, h('span', null, h('i', { class: 'k1' }), 'Vendido'), h('span', null, h('i', { class: 'k2' }), 'Recebido')), h('div', { class: 'plot' }, g, tip));
 }
 const bars = (rows) => { const max = Math.max(...rows.map((r) => r.cents), 1); return h('ul', { class: 'hbars' }, rows.map((r) => h('li', null, h('span', null, r.name), h('span', { class: 'track' }, h('i', { style: `width:${(r.cents / max) * 100}%` })), h('span', { class: 'num' }, eur(r.cents))))); };
-const table = (rows) => h('table', null, h('thead', null, h('tr', null, rows[0].map((x, i) => h('th', { class: typeof rows[1]?.[i] === 'number' ? 'num' : '' }, x)))), h('tbody', null, rows.slice(1).map((r) => h('tr', null, r.map((x) => h('td', { class: typeof x === 'number' ? 'num' : '' }, typeof x === 'number' ? x.toLocaleString('pt-PT', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2 }) : x ?? ''))))));
+const table = (rows) => h('table', null, h('thead', null, h('tr', null, rows[0].map((x) => h('th', null, x)))), h('tbody', null, rows.slice(1).map((r) => h('tr', null, r.map((x) => h('td', { class: typeof x === 'number' ? 'num' : '' }, typeof x === 'number' ? x.toLocaleString('pt-PT', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2 }) : x ?? ''))))));
 const E = (c) => c / 100;
 
 const KIND = { physical: 'Mesa', takeaway: 'Takeaway' };

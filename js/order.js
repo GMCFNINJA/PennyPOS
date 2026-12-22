@@ -104,7 +104,7 @@ export function customize(p, done) {
     const r = priceSelection(p, sel); if (r.errors.length) { err.textContent = r.errors.join('. '); return; }
     m.close(true); done({ product_id: p.id, name: p.name, qty, unit_cents: r.cents, selections: sections ? sel : { choices: sel.choices }, lines: r.lines, notes: notes.value.trim() || null });
   } });
-  const update = () => { const r = priceSelection(p, sel); add.textContent = `Adicionar por ${eur(r.cents * qty)}`; if (!r.errors.length) err.textContent = ''; };
+  const update = () => { const r = priceSelection(p, sel); add.textContent = `Adicionar — ${eur(r.cents * qty)}`; if (!r.errors.length) err.textContent = ''; };
   const group = (g, s) => {
     const box = h('fieldset', null); const single = g.max === 1 && !g.repeat;
     const draw = () => fill(box, h('legend', null, g.name, h('small', null, ` ${rule(g)}`)), h('div', { class: 'opts' }, g.options.map((o) => {

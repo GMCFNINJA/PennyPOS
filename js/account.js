@@ -19,7 +19,7 @@ export function openAccount(id, { onchange = () => {}, ongone = () => {}, readon
 
   const draw = () => {
     const live = !readonly && ['open', 'partial', 'paid'].includes(a.status); const balance = a.balance_cents;
-    m.el.querySelector('h2').textContent = `${a.table_name}, conta n.º ${a.number}`;
+    m.el.querySelector('h2').textContent = `Conta n.º ${a.number} — ${a.table_name}`;
     fill(body, 
       h('ol', { class: 'cart-items' }, a.items.map((i) => { const left = i.qty - i.cancelled_qty; const paid = Number(i.paid_qty);
         return h('li', { class: i.status === 'cancelled' ? 'cancelled' : '' }, h('div', { class: 'li-main' }, h('span', { class: 'qty num' }, `${left || i.qty}×`), h('span', { class: 'li-name' }, i.name), h('span', { class: 'num' }, eur((left || i.qty) * i.unit_cents))),
@@ -44,7 +44,7 @@ export function openAccount(id, { onchange = () => {}, ongone = () => {}, readon
   const nifModal = () => { const v = input({ value: a.customer_nif ?? '', inputMode: 'numeric', maxLength: 15, autofocus: true });
     formModal('NIF do cliente', field('NIF do cliente', v, 'Aparece nos documentos desta conta. Deixe vazio para remover. Depois de finalizar a conta já não pode ser alterado.'), 'Guardar NIF', async (x) => { apply(await rpc('set_customer_nif', { p_account: a.id, p_nif: v.value, ...S })); x.close(true); toast('NIF atualizado.', 'ok'); }); };
   const cancelModal = (i) => { const op = uuid(); const left = i.qty - i.cancelled_qty; let q = left; const why = input({ maxLength: 200 });
-    formModal('Cancelar item', [h('p', null, `${i.name}${i.print_job_id ? ', já foi enviado para a cozinha: será criado um talão de cancelamento.' : ''}`), left > 1 && field('Quantidade a cancelar', stepper(left, (v) => { q = v; }, { max: left })), field('Motivo (opcional)', why)], 'Cancelar item', async (x) => { apply(await rpc('cancel_item', { p_id: op, p_item: i.id, p_qty: q, p_reason: why.value, ...S })); x.close(true); toast('Item cancelado.', 'ok'); }, { cls: 'danger' }); };
+    formModal('Cancelar item', [h('p', null, `${i.name}${i.print_job_id ? ' — já foi enviado para a cozinha: será criado um talão de cancelamento.' : ''}`), left > 1 && field('Quantidade a cancelar', stepper(left, (v) => { q = v; }, { max: left })), field('Motivo (opcional)', why)], 'Cancelar item', async (x) => { apply(await rpc('cancel_item', { p_id: op, p_item: i.id, p_qty: q, p_reason: why.value, ...S })); x.close(true); toast('Item cancelado.', 'ok'); }, { cls: 'danger' }); };
   const priceModal = (i) => { const op = uuid(); const v = money({ value: toInput(i.unit_cents), autofocus: true }); const why = input({ maxLength: 200 });
     formModal('Alterar preço', [h('p', null, `${i.name}. Só afeta esta venda; o catálogo não muda.`), field('Preço unitário (€)', v), field('Motivo (opcional)', why)], 'Alterar preço', async (x) => { const c = parseEur(v.value); if (c === null) throw new Error('Preço inválido.'); apply(await rpc('change_item_price', { p_id: op, p_item: i.id, p_unit_cents: c, p_reason: why.value, ...S })); x.close(true); toast('Preço alterado.', 'ok'); }); };
   const discountModal = () => { let mode = 'eur'; const v = money({ value: a.discount_cents ? toInput(a.discount_cents) : '', autofocus: true }); const why = input({ maxLength: 200 });

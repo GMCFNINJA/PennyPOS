@@ -16,9 +16,9 @@ test('temas: contraste de texto, persistência e ecrãs', async () => {
   const p = await t.page(); await b(p, 'Tema').click();
   for (const [id, name] of [['classico', 'Clássico'], ['noite', 'Noite'], ['oceano', 'Oceano'], ['cafe', 'Café']]) {
     await b(p, name).click(); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), id);
-    const v = await p.evaluate(() => { const s = getComputedStyle(document.documentElement); return Object.fromEntries(['ink', 'muted', 'bg', 'card', 'soft', 'accent', 'on', 'free', 'free-bg', 'free-ink', 'busy', 'busy-bg', 'busy-ink', 'warn', 'warn-bg', 'free-solid', 'busy-solid', 'bar', 'bar-ink', 'tile', 'tile-ink'].map((k) => [k, s.getPropertyValue(`--${k}`)])); });
-    for (const [f, g] of [['ink', 'bg'], ['ink', 'card'], ['ink', 'soft'], ['muted', 'bg'], ['muted', 'card'], ['muted', 'soft'], ['on', 'accent'], ['bar-ink', 'bar'], ['tile-ink', 'tile'], ['muted', 'tile'], ['free', 'free-bg'], ['free', 'card'], ['free-ink', 'free-bg'], ['busy', 'busy-bg'], ['busy', 'card'], ['busy-ink', 'busy-bg'], ['warn', 'warn-bg']]) assert.ok(ratio(v[f], v[g]) >= 4.5, `${id}: ${f}/${g} = ${ratio(v[f], v[g]).toFixed(2)}`);
-    for (const g of ['free-solid', 'busy-solid']) assert.ok(ratio('#ffffff', v[g]) >= 4.5, `${id}: branco/${g}`);
+    const v = await p.evaluate(() => { const s = getComputedStyle(document.documentElement); return Object.fromEntries(['ink', 'muted', 'bg', 'card', 'soft', 'accent', 'on', 'free', 'free-bg', 'free-ink', 'busy', 'busy-bg', 'busy-ink', 'warn', 'warn-bg', 'free-solid', 'busy-solid', 'bar'].map((k) => [k, s.getPropertyValue(`--${k}`)])); });
+    for (const [f, g] of [['ink', 'bg'], ['ink', 'card'], ['ink', 'soft'], ['muted', 'bg'], ['muted', 'card'], ['muted', 'soft'], ['on', 'accent'], ['free', 'free-bg'], ['free', 'card'], ['free-ink', 'free-bg'], ['busy', 'busy-bg'], ['busy', 'card'], ['busy-ink', 'busy-bg'], ['warn', 'warn-bg']]) assert.ok(ratio(v[f], v[g]) >= 4.5, `${id}: ${f}/${g} = ${ratio(v[f], v[g]).toFixed(2)}`);
+    for (const g of ['free-solid', 'busy-solid', 'bar']) assert.ok(ratio('#ffffff', v[g]) >= 4.5, `${id}: branco/${g}`);
     assert.equal(await p.locator('meta[name=theme-color]').getAttribute('content'), v.bar.trim());
   }
   await b(p, 'Noite').click(); await p.reload(); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'noite');
@@ -58,7 +58,7 @@ test('iPhone: a zona das horas e da bateria tem a cor da barra', async () => {
   assert.ok((await b(p, 'Modo Loja').boundingBox()).y >= 59, 'botões abaixo das horas'); await p.screenshot({ path: `${shots}/iphone-topo.png` });
   await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(200); await p.screenshot({ path: `${shots}/iphone-deslizar.png` });
   await b(p, 'Editar').nth(8).click(); assert.ok((await p.locator('.modal').boundingBox()).y >= 59, 'diálogo abaixo das horas'); await p.screenshot({ path: `${shots}/iphone-dialogo.png` });
-  await p.evaluate(() => { document.documentElement.dataset.theme = 'oceano'; }); assert.equal(await strip(), '59px rgb(31, 71, 168)'); await p.context().close();
+  await p.evaluate(() => { document.documentElement.dataset.theme = 'oceano'; }); assert.equal(await strip(), '59px rgb(6, 41, 74)'); await p.context().close();
 });
 
 test('sem erros de JavaScript', () => assert.deepEqual(t.errors, []));

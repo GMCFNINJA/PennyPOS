@@ -1,7 +1,7 @@
 // Guarda só os ficheiros da aplicação, para abrir sem rede (mostra OFFLINE).
 // Nunca guarda respostas do Supabase: contas, pagamentos e sessões vêm sempre do servidor.
-const CACHE = 'pennypos-v2';
-const SHELL = ['./', 'manifest.webmanifest', 'css/base.css', 'css/store.css', 'css/dashboard.css', 'css/print.css', 'icons/logo.png', 'fonts/archivo.woff2', 'icons/icon-192.png',
+const CACHE = 'pennypos-v1';
+const SHELL = ['./', 'manifest.webmanifest', 'css/base.css', 'css/store.css', 'css/dashboard.css', 'css/print.css', 'icons/logo.png', 'icons/icon-192.png',
   ...['account', 'api', 'app', 'catalog', 'config', 'dashboard', 'drafts', 'export', 'floor', 'history', 'order', 'prints', 'pwa', 'reports', 'rooms', 'session', 'setup', 'theme', 'ui', 'util', 'vendor/supabase'].map((f) => `js/${f}.js`)]
   .map((f) => new URL(f, self.registration.scope).href);
 
