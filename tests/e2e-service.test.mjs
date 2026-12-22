@@ -29,8 +29,8 @@ test('ADM2 atende; o segundo dispositivo é impedido e vê a mesa mudar', async 
 
 test('ADM3: gelado com duas bolas, desconto, divisão, pagamento e finalização', async () => {
   const p = await t.page(); await login(p, 'Rita', 'Modo Loja'); await table(p, 'Mesa 2').click();
-  await p.getByLabel('Pesquisar produtos').fill('taca'); await p.locator('.product', { hasText: 'Taça' }).click(); await b(p, /^2 \(/).click(); await b(p, /^Adicionar —/).click(); await p.getByText('Bola 1 - Sabor: escolha 1').waitFor();
-  const s = p.locator('.modal .section'); assert.equal(await s.count(), 2); await s.nth(0).getByRole('button', { name: 'Morango' }).click(); await s.nth(1).getByRole('button', { name: 'Pistácio' }).click(); await p.screenshot({ path: `${shots}/personalizar.png` }); await b(p, 'Adicionar — 3,50 €').click();
+  await p.getByLabel('Pesquisar produtos').fill('taca'); await p.locator('.product', { hasText: 'Taça' }).click(); await b(p, /^2 \(/).click(); await b(p, /^Adicionar por/).click(); await p.getByText('Bola 1 - Sabor: escolha 1').waitFor();
+  const s = p.locator('.modal .section'); assert.equal(await s.count(), 2); await s.nth(0).getByRole('button', { name: 'Morango' }).click(); await s.nth(1).getByRole('button', { name: 'Pistácio' }).click(); await p.screenshot({ path: `${shots}/personalizar.png` }); await b(p, 'Adicionar por 3,50 €').click();
   await p.getByLabel('Pesquisar produtos').fill(''); await b(p, 'Bebidas').click(); assert.equal(await p.locator('.product').count(), 1); await add(p, 'Água'); await b(p, 'Geral').click(); await add(p, 'Bife');
   await b(p, 'Conta').click(); await b(p, 'Receber pagamento').waitFor(); assert.match(await p.locator('.account-side').innerText(), /15,00 €/);
   await b(p, 'Desconto').click(); await b(p, 'Percentagem').click(); await p.getByLabel('Valor').fill('10'); await b(p, 'Aplicar').click(); await p.locator('.account-side dd.big', { hasText: '13,50' }).waitFor(); await p.screenshot({ path: `${shots}/conta.png` });

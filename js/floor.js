@@ -30,7 +30,7 @@ export function floorScreen(nav) {
   };
   const card = (t) => {
     const a = t.account; const lock = t.lock && t.lock.session_id !== sessionId ? t.lock : null; const pending = drafts.get(t.id)?.items.length;
-    return h('button', { type: 'button', class: `table ${a ? 'busy-t' : 'free'}`, style: `--x:${t.x}%;--y:${t.y}%`, onclick: (e) => open(t, e.currentTarget), 'data-table': t.name },
+    return h('button', { type: 'button', class: `table ${t.kind} ${a ? 'busy-t' : 'free'}`, style: `--x:${t.x}%;--y:${t.y}%`, onclick: (e) => open(t, e.currentTarget), 'data-table': t.name },
       h('strong', null, t.name), h('span', { class: 'st' }, a ? (a.status === 'paid' ? 'Paga, por finalizar' : a.status === 'partial' ? 'Pagamento parcial' : 'Ocupada') : 'Livre'),
       a && h('span', { class: 'num' }, a.total_cents === undefined ? `Desde ${fmtTime(a.opened_at, state.restaurant.timezone)}` : eur(a.total_cents - a.paid_cents)),
       lock && h('span', { class: 'tag' }, `Em edição: ${lock.employee_name}`), pending ? h('span', { class: 'tag warn' }, `${pending} por guardar`) : null);

@@ -10,7 +10,7 @@ export async function productsPage(el) {
   const c = await rpc('load_catalog'); c.products.sort(byName); const again = () => productsPage(el).catch(showError); const list = h('ul', { class: 'list products-list' });
   const q = input({ type: 'search', placeholder: 'Pesquisar produtos', 'aria-label': 'Pesquisar produtos', oninput: () => draw() }); const cat = select([['', 'Todas as categorias'], ...c.categories.map((x) => [x.id, x.name])], filter, (v) => { filter = v; draw(); }, { 'aria-label': 'Categoria' });
   const draw = () => { const found = c.products.filter((p) => (!filter || p.category_id === filter) && fold(p.name).includes(fold(q.value.trim())));
-    fill(list, ...(found.length ? found.map((p) => h('li', null, picture(p), h('div', null, h('strong', null, p.name), h('span', null, `${c.categories.find((x) => x.id === p.category_id)?.name} — ${p.kitchen ? 'Cozinha' : 'Balcão'}${p.options.groups.length || p.options.sections ? ' — com personalizações' : ''}`)), h('span', { class: 'num' }, eur(p.price_cents)), btn('Editar', () => productModal(p, c, again)))) : [empty('Nenhum produto encontrado.')])); };
+    fill(list, ...(found.length ? found.map((p) => h('li', null, picture(p), h('div', null, h('strong', null, p.name), h('span', null, `${c.categories.find((x) => x.id === p.category_id)?.name}, ${p.kitchen ? 'Cozinha' : 'Balcão'}${p.options.groups.length || p.options.sections ? ', com personalizações' : ''}`)), h('span', { class: 'num' }, eur(p.price_cents)), btn('Editar', () => productModal(p, c, again)))) : [empty('Nenhum produto encontrado.')])); };
   fill(el, h('div', { class: 'bar' }, btn('Novo produto', () => productModal(null, c, again), 'primary'), action('Procurar novidades Olá', () => syncOla(again)), q, cat), list); draw();
 }
 

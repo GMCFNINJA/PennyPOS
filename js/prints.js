@@ -34,9 +34,9 @@ export function printPanel() {
     let jobs; try { jobs = await rpc('list_print_jobs'); } catch (e) { showError(e); return; }
     fill(list, ...(jobs.length ? jobs.map((j) => {
       const again = ['sent', 'confirmed'].includes(j.status); const waiting = ['queued', 'repeated'].includes(j.status); const late = waiting && Date.now() - Date.parse(j.updated_at) > 30000;
-      return h('li', { class: `job j-${late ? 'failed' : j.status}` }, h('div', null, h('strong', null, `${KIND[j.kind]}${j.payload.place ? ` — ${j.payload.place}` : ''}`), h('span', null, `${fmtDay(j.created_at, tz)}, ${fmtTime(j.created_at, tz)}`),
+      return h('li', { class: `job j-${late ? 'failed' : j.status}` }, h('div', null, h('strong', null, `${KIND[j.kind]}${j.payload.place ? `, ${j.payload.place}` : ''}`), h('span', null, `${fmtDay(j.created_at, tz)}, ${fmtTime(j.created_at, tz)}`),
         h('span', { class: 'js' }, late ? 'Na fila há mais de 30 segundos. A ponte de impressão está ligada?' : JOB_STATUS[j.status]), j.last_error && h('span', { class: 'js' }, j.last_error),
-        ['kitchen', 'cancellation'].includes(j.kind) && h('details', null, h('summary', null, 'Ver talão'), j.payload.items.map((i) => h('p', null, `${i.qty} × ${i.name}`, i.notes && h('em', null, ` — ${i.notes}`), i.options.map((o) => h('small', null, ` · ${o}`)))))),
+        ['kitchen', 'cancellation'].includes(j.kind) && h('details', null, h('summary', null, 'Ver talão'), j.payload.items.map((i) => h('p', null, `${i.qty} × ${i.name}`, i.notes && h('em', null, `, ${i.notes}`), i.options.map((o) => h('small', null, ` · ${o}`)))))),
         !waiting && (!again || can('print.reprint')) && action(again ? 'Reimprimir' : 'Tentar novamente', async () => { await rpc('retry_print', { p_job: j.id }); toast('Talão colocado na fila.', 'ok'); await load(); }));
     }) : [empty('Ainda não há trabalhos de impressão.')]));
   };
